@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Restaurante Central | Sabores del Perú</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/acceso.css"> 
+</head>
+<body>
+
+    <header class="hero">
+        <nav class="navbar">
+            <h1 class="logo">Central</h1>
+            <ul class="nav-links">
+                <li><a href="index.html" aria-current="page">Inicio</a></li>
+                <li><a href="carta.html">Carta</a></li>
+                <li><a href="#reservas">Reservas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a class="btn" href="#login">Ingresar</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <h2>Explora los sabores del Perú</h2>
+            <p>Descubre una experiencia gastronómica única en el Restaurante Central.</p>
+            <a href="carta.html" class="cta">Ver nuestra carta</a>
+        </div>
+    </header>
+
+    <div class="modal" id="login" aria-hidden="true">
+        <div class="modal-content">
+            <a href="#" class="close" aria-label="Cerrar">&times;</a>
+            <h2>Iniciar Sesión</h2>
+            <form>
+                <label for="usuario">Usuario</label>
+                <input type="text" id="usuario" name="usuario" placeholder="Ingrese su usuario" required>
+                
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" placeholder="Ingrese su contraseña" required>
+                
+                <button type="submit" class="btn-login">Iniciar Sesión</button>
+                <p class="registro">¿No tienes cuenta? <a href="acceso.html">Regístrate aquí</a></p>
+            </form>
+        </div>
+    </div>
+
+    <footer id="contacto" class="footer">
+        <div class="footer-container">
+            <div class="footer-column about">
+                <h2>Central Restaurante</h2>
+                <p>Central Perú es más que un restaurante, es un viaje a los sabores peruanos. Cada plato cuenta una historia de tradición y pasión.</p>
+
+                <div class="footer-socials">
+                    <a href="https://web.facebook.com/CentralRestaurante?_rdc=1&_rdr#" target="_blank" rel="noopener" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/centralrest/" target="_blank" rel="noopener" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column links">
+                <h3>Mapa del Sitio</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#login">Inicio Sesión</a></li> <li><a href="#reservas">Reservas</a></li>
+                    <li><a href="carta.html">Menú</a></li>
+                    <li><a href="#perfil">Perfil</a></li>
+                </ul> 
+            </div>
+
+            <div class="footer-column contact">
+                <h3>Contacto</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Av. Pedro de Osma 301, Barranco 15063, Lima, Perú</p>
+                <p><i class="fa-solid fa-envelope"></i> reservas@centralrestaurante.com.pe</p>
+                <p><i class="fa-solid fa-phone"></i> (01) 2428515</p>
+                <p><i class="fa-solid fa-clock"></i> Lunes a Sábado:<br>12:45 p.m. - 1:45 p.m.<br>7:00 p.m. - 8:30 p.m.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Central Restaurante. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+    
+        document.querySelectorAll('.nav-links a[href="#login"], .cta[href="#login"], .footer-column a[href="#login"]').forEach(btn => {
+            btn.addEventListener('click', function(e){
+                e.preventDefault();
+                const loginModal = document.getElementById('login');
+                loginModal.style.display = 'flex';
+                loginModal.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        const closeBtn = document.querySelector('#login .close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function(e){
+                e.preventDefault();
+                const loginModal = document.getElementById('login');
+                loginModal.style.display = 'none';
+                loginModal.setAttribute('aria-hidden', 'true');
+            });
+        }
+    </script>
+</body>
+</html>
